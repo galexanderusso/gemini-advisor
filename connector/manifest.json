@@ -1,0 +1,80 @@
+{
+  "manifest_version": "0.3",
+  "name": "advisor",
+  "display_name": "Gemini Advisor",
+  "version": "1.0.0",
+  "description": "A second opinion from Google's Gemini models for Claude, through your own paid Gemini API key, with a monthly cap and a full archive of what was sent.",
+  "long_description": "Lets Claude consult Google's Gemini models as an advisor. Claude opens a case (the question, the facts, documents sent whole) and collects Gemini's reply in a fixed structure: conclusion, reasoning, assumptions, uncertainties, sources. Claude writes its own answer first; its position goes in only in a challenge round, where Gemini maintains or concedes each point. Requests run in Google's background mode, so long thinking survives the limits of a tool call, and each round is deleted at Google once collected. The key is entered only in the connector's own window and kept by a small signed helper in a Keychain place of its own on each Mac; it never reaches Claude. One host is reached, no Google-side tools are ever sent, the cost of every reply is counted against a monthly cap, and the full text of what was sent and Gemini's raw reply are kept in an archive folder you name. Off, On (standard depth) and Power (full depth) are switched in the menu bar or by asking Claude; the switch alone sets the depth. Until its built-in self-check has passed on your Mac, nothing is sent.",
+  "author": {
+    "name": "Gustavo Alexander-Russo",
+    "url": "https://github.com/galexanderusso"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {}
+    }
+  },
+  "tools": [
+    {
+      "name": "advisor_start_case",
+      "description": "Consult Gemini on a case: opens it and returns at once with a case ID, its size and estimated cost; the reply is collected with advisor_collect"
+    },
+    {
+      "name": "advisor_ask_direct",
+      "description": "Pass the user's own question to Gemini word for word, at the depth of the switch, for a reply shown to the user unedited"
+    },
+    {
+      "name": "advisor_collect",
+      "description": "The state of a case and, when done, Gemini's reply with tokens, cost, time and finish reason"
+    },
+    {
+      "name": "advisor_continue_case",
+      "description": "Add one challenge round to a finished case: Claude's position goes in, Gemini maintains or concedes each point"
+    },
+    {
+      "name": "advisor_cancel_case",
+      "description": "Stop a case that waits or runs"
+    },
+    {
+      "name": "advisor_list_cases",
+      "description": "Recent cases on this Mac with label, state, role, the switch and level used, cost and time"
+    },
+    {
+      "name": "advisor_status",
+      "description": "The connector's state: version, mode, models, spend against the cap, key stored or not, self-check, cases running"
+    },
+    {
+      "name": "advisor_access_log",
+      "description": "The access log of this Mac: every case, round, refusal and change of mode"
+    },
+    {
+      "name": "advisor_set_mode",
+      "description": "Switch the connector Off, On or Power on this Mac, only when the user asks"
+    },
+    {
+      "name": "advisor_open_settings",
+      "description": "Open the settings window on the Mac; it changes nothing itself"
+    }
+  ],
+  "keywords": [
+    "second opinion",
+    "advisor",
+    "review"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}
