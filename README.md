@@ -1,3 +1,5 @@
+<img src="connector/icon.png" width="96" alt="Gemini Advisor icon">
+
 # Gemini Advisor: a second opinion from Google's Gemini models, for Claude on a Mac
 
 A local connector for the Claude desktop app and Claude Code. It lets Claude put a question, with documents, to Google's
